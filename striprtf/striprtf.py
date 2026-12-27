@@ -124,7 +124,7 @@ specialchars = {
 }
 
 PATTERN = re.compile(
-    r"\\([a-z]{1,32})(-?\d{1,10})?[ ]?|\\'([0-9a-f]{2})|\\([^a-z])|([{}])|[\r\n]+|(.)",
+    r"\\([a-z]{1,32})(-?\d{1,10})?[ ]?|\\'([0-9a-f]{2})|\\([^a-z])|([{}])|[\r\n]+|([^\\{}\r\n]+|.)",
     re.IGNORECASE,
 )
 
@@ -388,10 +388,12 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
                     hexes = [_hex]
                 else:
                     hexes.append(_hex)
-        elif tchar:
+        elif tchar:  # a run of plain text
             if curskip > 0:
-                curskip -= 1
-            elif not ignorable and not suppress_output:
+                skipped = min(curskip, len(tchar))
+                curskip -= skipped
+                tchar = tchar[skipped:]
+            if tchar and not ignorable and not suppress_output:
                 out.append(tchar)
 
     # RTF Unicode escapes are UTF-16 code units. Combine surrogate pairs while
