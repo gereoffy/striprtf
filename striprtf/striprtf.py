@@ -45,7 +45,7 @@ destinations = frozenset((
     'pntxtb','printim','private','propname','protend','protstart','protusertbl','pxe',
     'result','revtbl','revtim','rsidtbl','rxe',
     'shppict','shprslt','sn','sp','staticval','stylesheet','subject','sv',
-    'svb','tc','template','themedata','title','txe','ud','upr','userprops',
+    'svb','tc','template','themedata','title','txe','upr','userprops',
     'wgrffmtfilter','windowcaption','writereservation','writereservhash','xe','xform',
     'xmlattrname','xmlattrvalue','xmlclose','xmlname','xmlnstbl',
     'xmlopen',
