@@ -277,6 +277,7 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
     depth = 0  # Current group nesting level
     in_document = False  # Whether the outer document group has been entered
     star = False  # Whether the previous token was \*
+    group_start = False  # Whether the previous token was the opening brace of a group
 
     # One entry of the ';'-terminated font table at a time (see font_table_entries)
     fonttbl_matches = font_table_entries(font_table_group(text))
@@ -290,7 +291,6 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
         }
     for match in PATTERN.finditer(text):
         word, arg, _hex, char, brace, tchar = match.groups()
-        after_star, star = star, False
         if hexes and not _hex:
             # Decode accumulated hexes
             effective_font = current_font if current_font is not None else default_font
@@ -299,6 +299,10 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
                 errors=errors,
             ))
             hexes = None
+        if not (word or char or brace or _hex or tchar):
+            continue  # line breaks are not significant
+        after_star, star = star, False
+        first, group_start = group_start, brace == "{"
         # Control words and symbols each count as one Unicode fallback character.
         if curskip > 0 and (word or char):
             curskip -= 1
@@ -332,7 +336,9 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
                     current_font = default_font
                 if not ignorable:
                     out.append(specialchars[char])
-            elif char == "*":
+            elif char == "*" and first:
+                # only at the beginning of the group: there can be visible text after
+                # a \* inside a group, e.g. {\b\*\cs121 text}
                 ignorable = True
                 star = True
         elif word:  # \foo
