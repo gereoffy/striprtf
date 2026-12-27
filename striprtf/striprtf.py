@@ -293,8 +293,9 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
         after_star, star = star, False
         if hexes and not _hex:
             # Decode accumulated hexes
+            effective_font = current_font if current_font is not None else default_font
             out.append(bytes.fromhex("".join(hexes)).decode(
-                encoding=fonttbl.get(current_font, {}).get("encoding") or encoding,
+                encoding=fonttbl.get(effective_font, {}).get("encoding") or encoding,
                 errors=errors,
             ))
             hexes = None
