@@ -386,4 +386,10 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
             elif not ignorable and not suppress_output:
                 out.append(tchar)
 
-    return "".join(out)
+    # RTF Unicode escapes are UTF-16 code units. Combine surrogate pairs while
+    # preserving the existing behavior for unpaired surrogates in malformed RTF.
+    return (
+        "".join(out)
+        .encode("utf-16-le", "surrogatepass")
+        .decode("utf-16-le", "surrogatepass")
+    )
