@@ -369,6 +369,9 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
                     curskip = ucskip
             elif word == "f":
                 current_font = arg
+            elif word == "plain":
+                # resets the character formatting, the font too
+                current_font = default_font
             elif word == "deff":
                 default_font = arg
             elif word == "fonttbl":

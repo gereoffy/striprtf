@@ -7,6 +7,8 @@
     the `\ucN` character count.
   * A `\ud` control word without `\*` (e.g. in the document header) no longer hides the whole
     document.
+  * `\plain` selects the default font, so the hex escapes after it are decoded with the right
+    codepage.
 
 ## v0.0.35 - 24.10.26
   * Removed `idna`, which was accidentally added as a runtime dependency in v0.0.34. striprtf has
