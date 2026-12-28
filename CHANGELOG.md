@@ -13,6 +13,8 @@
     several times faster.
   * `\*` hides a group only at the beginning of it, the text after a `\*` inside a group (written by
     OpenOffice) is no longer lost.
+  * No exception on a `\uc` without a number (#87), on a huge `\bin` or `\fcharset` number, and on
+    the Mac font charsets that have no codec in Python (the closest existing codec is used).
 
 ## v0.0.35 - 24.10.26
   * Removed `idna`, which was accidentally added as a runtime dependency in v0.0.34. striprtf has
