@@ -244,7 +244,10 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
         fonttbl[font_id] = {
             "name": font_name.strip(),
             "charset": fcharset,
-            "encoding": charset_map.get(int(fcharset), encoding),
+            # int() raises on thousands of digits (since Python 3.11)
+            "encoding": charset_map.get(
+                int(fcharset) if len(fcharset) <= 10 else None, encoding
+            ),
         }
     for match in PATTERN.finditer(text):
         word, arg, _hex, char, brace, tchar = match.groups()
