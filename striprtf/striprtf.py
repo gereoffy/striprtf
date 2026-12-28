@@ -364,7 +364,9 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
             elif word in specialchars:
                 out.append(specialchars[word])
             elif word == "uc":
-                ucskip = int(arg)
+                # without a number the current value is kept (issue 87)
+                if arg is not None:
+                    ucskip = int(arg)
             elif word == "u":
                 # because of https://github.com/joshy/striprtf/issues/6
                 if arg is None:
