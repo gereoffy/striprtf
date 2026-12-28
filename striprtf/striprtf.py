@@ -292,8 +292,11 @@ def rtf_to_text(text, encoding="cp1252", errors="strict"):
             "name": font_name.strip(),
             "charset": fcharset,
             # None if the charset is not in charset_map (e.g. 1 = default, 2 = symbol):
-            # then the document codepage is used, known only after \ansicpg (see below)
-            "encoding": charset_map.get(int(fcharset)),
+            # then the document codepage is used, known only after \ansicpg (see below).
+            # int() raises on thousands of digits (since Python 3.11)
+            "encoding": charset_map.get(
+                int(fcharset) if len(fcharset) <= 10 else None
+            ),
         }
     for match in PATTERN.finditer(text):
         word, arg, _hex, char, brace, tchar = match.groups()
