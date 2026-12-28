@@ -57,22 +57,24 @@ destinations = frozenset((
 # are still ignored, and so is \shprslt, the copy of the shape for readers that do
 # not understand shapes (it would duplicate the text box text).
 transparent_destinations = frozenset(('shpinst', 'do'))
+# Python has no codec for some of the Mac encodings, the closest existing one is used for
+# them: it has the same letters, or the same encoding without the Apple extensions.
 charset_map = {
     0: "cp1252",  # Default
     42: "cp1252",  # Symbol
     77: "mac_roman",  # Mac Roman
-    78: "mac_japanese",  # Mac Japanese
-    79: "mac_chinesetrad",  # Mac Traditional Chinese
-    80: "mac_korean",  # Mac Korean
+    78: "cp932",  # Mac Japanese
+    79: "cp950",  # Mac Traditional Chinese
+    80: "cp949",  # Mac Korean
     81: "mac_arabic",  # Mac Arabic
-    82: "mac_hebrew",  # Mac Hebrew
+    82: "cp1255",  # Mac Hebrew
     83: "mac_greek",  # Mac Greek
     84: "mac_cyrillic",  # Mac Cyrillic
-    85: "mac_chinesesimp",  # Mac Simplified Chinese
-    86: "mac_rumanian",  # Mac Romanian
-    87: "mac_ukrainian",  # Mac Ukrainian
-    88: "mac_thai",  # Mac Thai
-    89: "mac_ce",  # Mac Central European
+    85: "cp936",  # Mac Simplified Chinese
+    86: "mac_romanian",  # Mac Romanian
+    87: "mac_cyrillic",  # Mac Ukrainian
+    88: "cp874",  # Mac Thai
+    89: "mac_latin2",  # Mac Central European
     128: "cp932",  # Japanese
     129: "cp949",  # Korean
     130: "cp1361",  # Johab (Korean)
