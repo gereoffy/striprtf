@@ -19,8 +19,9 @@ The most important differences:
 * **Several hyperlinks on one line** are not merged
   ([#86](https://github.com/joshy/striprtf/pull/86)).
 * **Speed**: plain text is processed in runs (about 4.5 times faster on our test files), and a few KB
-  of malformed font table can no longer stall the conversion
-  ([#77](https://github.com/joshy/striprtf/issues/77)).
+  of malformed font table or hyperlink fields can no longer stall the conversion
+  ([#77](https://github.com/joshy/striprtf/issues/77),
+  [#88](https://github.com/joshy/striprtf/issues/88)).
 * **No exceptions on malformed control words**, e.g. `\uc` without a number, `\u` out of range, or a
   Mac font charset that has no codec in Python ([#87](https://github.com/joshy/striprtf/issues/87),
   [#78](https://github.com/joshy/striprtf/pull/78)).
